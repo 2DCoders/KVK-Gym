@@ -20,6 +20,7 @@ import autoTable from "jspdf-autotable";
 import type { ReactNode } from "react";
 import { getFinancialSummary } from "@/services/financial-api";
 import { getDayEndData, performDayEnd } from "@/services/day-end-api";
+import DayEndHistory from "./history";
 import { createPortal } from "react-dom";
 import { Alert } from "@/components/ui/alert";
 
@@ -340,6 +341,8 @@ export default function Dayend() {
         </div>
 
         {isPageLocked && <div className="mb-6 flex items-start gap-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 shadow-sm sm:p-5"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><Lock size={20} /></div><div><h3 className="font-bold text-amber-900">Day End Not Available (Future Working Date)</h3><p className="mt-1 text-sm text-amber-800">The current business working date is set to a future date. Day end closing is locked until that working date arrives.</p></div></div>}
+
+        <DayEndHistory workingDate={dayEndData?.currentDate} />
 
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <SummaryCard title="Total Revenue" value={formatLkr(financialSummary.totalRevenue)} subtitle="Combined daily income" icon={<TrendingUp size={20} />} iconClassName="bg-blue-50 text-blue-600" />
